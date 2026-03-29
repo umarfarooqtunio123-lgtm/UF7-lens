@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lens & Shop</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container glass-card">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <i class="fa-solid fa-camera-viewfinder fa-2x gradient-icon"></i>
+                <h1>Smart Lens <span class="highlight">& Shop</span></h1>
+            </div>
+            <p class="subtitle">Identify any product and find where to buy it instantly.</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="video-container">
+                    <video id="camera-preview" autoplay playsinline></video>
+                    <canvas id="screenshot-canvas" style="display: none;"></canvas>
+                    <img id="captured-image" class="hidden" alt="Captured Product">
+                    <div class="scanner-line hidden" id="scanner"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="capture-btn" class="primary-btn pulse-glow">
+                        <i class="fa-solid fa-camera"></i> Capture & Search
+                    </button>
+                    <button id="retake-btn" class="secondary-btn hidden">
+                        <i class="fa-solid fa-rotate-right"></i> Retake
+                    </button>
+                </div>
+            </div>
+
+            <div class="loader-container hidden" id="loader">
+                <div class="spinner"></div>
+                <p>Analyzing product with AI...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section hidden" id="results">
+                <div class="product-info">
+                    <h3>Identified Product:</h3>
+                    <h2 id="product-name" class="gradient-text">DJI Mini 3 Pro Drone</h2>
+                </div>
+
+                <p class="instruction-text">Shop this item automatically on:</p>
+                <div class="shopping-links">
+                    <a id="link-amazon" class="shop-btn amazon" target="_blank">
+                        <i class="fa-brands fa-amazon"></i> Amazon
+                    </a>
+                    <a id="link-daraz" class="shop-btn daraz" target="_blank">
+                        <i class="fa-solid fa-bag-shopping"></i> Daraz
+                    </a>
+                    <a id="link-alibaba" class="shop-btn alibaba" target="_blank">
+                        <i class="fa-solid fa-store"></i> Alibaba
+                    </a>
+                    <a id="link-aliexpress" class="shop-btn aliexpress" target="_blank">
+                        <i class="fa-solid fa-cart-plus"></i> AliExpress
+                    </a>
+                    <a id="link-ebay" class="shop-btn ebay" target="_blank">
+                        <i class="fa-brands fa-ebay"></i> eBay
+                    </a>
+                    <a id="link-flipkart" class="shop-btn flipkart" target="_blank">
+                        <i class="fa-solid fa-cart-shopping"></i> Flipkart
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- The user's Gemini Key -->
+    <script>
+        const GEMINI_API_KEY = "AIzaSyC0TVSWicm5o-X1NN_QnZG8_iTBczDvx7w";
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
